@@ -39,74 +39,24 @@ class MainActivity : AppCompatActivity() {
             // Log the start of the generation process
             Log.d(TAG, "Generate button clicked")
 
-            val pointsList = mutableListOf<Int>()
+            // Validate all inputs via the extracted helper
+            val rawInputs = editTexts.map { it.text.toString() }
+            val result = BarChartGenerator.validateInputs(rawInputs)
 
-            // Loop through EditTexts to read inputs and validate
-            for (i in editTexts.indices) {
-                val et = editTexts[i]
-                val playerName = players[i]
-                val inputStr = et.text.toString().trim()
-
-                // Check for empty input
-                if (inputStr.isEmpty()) {
-                    Log.d(TAG, "Input error: Empty field for player $playerName")
-                    Toast.makeText(this, "Please enter points for all players", Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener // Stop execution
-                }
-
-                try {
-                    val points = inputStr.toInt()
-
-                    // Check for negative points
-                    if (points < 0) {
-                        Log.d(TAG, "Input error: Negative points entered for player $playerName ($points)")
-                        Toast.makeText(this, "Points cannot be negative", Toast.LENGTH_SHORT).show()
-                        return@setOnClickListener // Stop execution
-                    }
-
-                    // Log valid points entered
-                    Log.d(TAG, "Player: $playerName, Points entered: $points")
-                    pointsList.add(points)
-
-                } catch (e: NumberFormatException) {
-                    // Handle non-integer input just in case
-                    Log.d(TAG, "Input error: Invalid number format for player $playerName")
-                    Toast.makeText(this, "Please enter valid numbers", Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener // Stop execution
-                }
+            if (!result.isValid) {
+                Log.d(TAG, "Input error: ${result.errorMessage}")
+                Toast.makeText(this, result.errorMessage, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
 
-            // If we reach here, all inputs are valid. Now generate the bar chart.
-            val chartBuilder = StringBuilder()
-            
-            // Add the header matching Figure 1
-            chartBuilder.append("Points for Game\n\n")
-
-            // Requirement: Use a for loop to build the asterisk string for each player
+            // Log validated points
             for (i in players.indices) {
-                val playerName = players[i]
-                val points = pointsList[i]
-
-                // Requirement: Use padEnd to left-pad/align the name. 
-                // E.g., pad to length of 5 so the asterisks start neatly
-                val paddedName = playerName.padEnd(5, ' ')
-
-                // Build asterisk string using repeat block
-                val asteriskBuilder = java.lang.StringBuilder()
-                repeat(points) {
-                    asteriskBuilder.append("*")
-                }
-                val asteriskString = asteriskBuilder.toString()
-
-                // Log the generated asterisk string per player
-                Log.d(TAG, "Player: $playerName, Asterisk String: $asteriskString")
-
-                // Append the formatted line to the chart
-                chartBuilder.append(paddedName).append(asteriskString).append("\n")
+                Log.d(TAG, "Player: ${players[i]}, Points entered: ${result.points[i]}")
             }
 
-            // Display the output and make TextView visible
-            tvOutput.text = chartBuilder.toString().trimEnd() // Remove trailing newline
+            // Build and display the bar chart
+            val chart = BarChartGenerator.buildChart(players, result.points)
+            tvOutput.text = chart
             tvOutput.visibility = View.VISIBLE
             Log.d(TAG, "Chart generated successfully")
         }
