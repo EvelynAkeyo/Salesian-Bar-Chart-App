@@ -8,11 +8,12 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.salesian.barchart.BuildConfig
 
 class MainActivity : AppCompatActivity() {
 
-    // Define a constant tag for our Log statements
     private val TAG = "MainActivityLog"
+    private val MAX_POINTS = 100
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,8 +37,7 @@ class MainActivity : AppCompatActivity() {
         val editTexts = listOf(etArt, etBob, etCal, etDan, etEli)
 
         btnGenerate.setOnClickListener {
-            // Log the start of the generation process
-            Log.d(TAG, "Generate button clicked")
+            if (BuildConfig.DEBUG) Log.d(TAG, "Generate button clicked")
 
             val pointsList = mutableListOf<Int>()
 
@@ -47,32 +47,34 @@ class MainActivity : AppCompatActivity() {
                 val playerName = players[i]
                 val inputStr = et.text.toString().trim()
 
-                // Check for empty input
                 if (inputStr.isEmpty()) {
-                    Log.d(TAG, "Input error: Empty field for player $playerName")
+                    if (BuildConfig.DEBUG) Log.d(TAG, "Input error: Empty field for player $playerName")
                     Toast.makeText(this, "Please enter points for all players", Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener // Stop execution
+                    return@setOnClickListener
                 }
 
                 try {
                     val points = inputStr.toInt()
 
-                    // Check for negative points
                     if (points < 0) {
-                        Log.d(TAG, "Input error: Negative points entered for player $playerName ($points)")
+                        if (BuildConfig.DEBUG) Log.d(TAG, "Input error: Negative points for player $playerName")
                         Toast.makeText(this, "Points cannot be negative", Toast.LENGTH_SHORT).show()
-                        return@setOnClickListener // Stop execution
+                        return@setOnClickListener
                     }
 
-                    // Log valid points entered
-                    Log.d(TAG, "Player: $playerName, Points entered: $points")
+                    if (points > MAX_POINTS) {
+                        if (BuildConfig.DEBUG) Log.d(TAG, "Input error: Points exceed max for player $playerName")
+                        Toast.makeText(this, "Points cannot exceed $MAX_POINTS", Toast.LENGTH_SHORT).show()
+                        return@setOnClickListener
+                    }
+
+                    if (BuildConfig.DEBUG) Log.d(TAG, "Player: $playerName, Points entered: $points")
                     pointsList.add(points)
 
                 } catch (e: NumberFormatException) {
-                    // Handle non-integer input just in case
-                    Log.d(TAG, "Input error: Invalid number format for player $playerName")
+                    if (BuildConfig.DEBUG) Log.d(TAG, "Input error: Invalid number format for player $playerName")
                     Toast.makeText(this, "Please enter valid numbers", Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener // Stop execution
+                    return@setOnClickListener
                 }
             }
 
@@ -98,8 +100,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 val asteriskString = asteriskBuilder.toString()
 
-                // Log the generated asterisk string per player
-                Log.d(TAG, "Player: $playerName, Asterisk String: $asteriskString")
+                if (BuildConfig.DEBUG) Log.d(TAG, "Player: $playerName, Asterisk String: $asteriskString")
 
                 // Append the formatted line to the chart
                 chartBuilder.append(paddedName).append(asteriskString).append("\n")
@@ -108,12 +109,11 @@ class MainActivity : AppCompatActivity() {
             // Display the output and make TextView visible
             tvOutput.text = chartBuilder.toString().trimEnd() // Remove trailing newline
             tvOutput.visibility = View.VISIBLE
-            Log.d(TAG, "Chart generated successfully")
+            if (BuildConfig.DEBUG) Log.d(TAG, "Chart generated successfully")
         }
 
         btnClear.setOnClickListener {
-            // Log the clear action
-            Log.d(TAG, "Clear button clicked")
+            if (BuildConfig.DEBUG) Log.d(TAG, "Clear button clicked")
 
             // Clear all input fields
             for (et in editTexts) {
@@ -124,7 +124,7 @@ class MainActivity : AppCompatActivity() {
             tvOutput.text = ""
             tvOutput.visibility = View.GONE
             
-            Log.d(TAG, "All fields and output cleared")
+            if (BuildConfig.DEBUG) Log.d(TAG, "All fields and output cleared")
         }
     }
 }
