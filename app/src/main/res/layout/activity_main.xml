@@ -23,119 +23,30 @@
             android:gravity="center"
             android:layout_marginBottom="24dp" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="8dp"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="60dp"
-                android:layout_height="wrap_content"
-                android:text="@string/hint_art"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/etArt"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="@string/hint_art"
-                android:inputType="number" />
+        <LinearLayout style="@style/PlayerInputRow">
+            <TextView style="@style/PlayerLabel" android:text="@string/hint_art" />
+            <EditText style="@style/PlayerInput" android:id="@+id/etArt" android:hint="@string/hint_art" />
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="8dp"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="60dp"
-                android:layout_height="wrap_content"
-                android:text="@string/hint_bob"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/etBob"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="@string/hint_bob"
-                android:inputType="number" />
+        <LinearLayout style="@style/PlayerInputRow">
+            <TextView style="@style/PlayerLabel" android:text="@string/hint_bob" />
+            <EditText style="@style/PlayerInput" android:id="@+id/etBob" android:hint="@string/hint_bob" />
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="8dp"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="60dp"
-                android:layout_height="wrap_content"
-                android:text="@string/hint_cal"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/etCal"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="@string/hint_cal"
-                android:inputType="number" />
+        <LinearLayout style="@style/PlayerInputRow">
+            <TextView style="@style/PlayerLabel" android:text="@string/hint_cal" />
+            <EditText style="@style/PlayerInput" android:id="@+id/etCal" android:hint="@string/hint_cal" />
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="8dp"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="60dp"
-                android:layout_height="wrap_content"
-                android:text="@string/hint_dan"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/etDan"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="@string/hint_dan"
-                android:inputType="number" />
+        <LinearLayout style="@style/PlayerInputRow">
+            <TextView style="@style/PlayerLabel" android:text="@string/hint_dan" />
+            <EditText style="@style/PlayerInput" android:id="@+id/etDan" android:hint="@string/hint_dan" />
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="24dp"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="60dp"
-                android:layout_height="wrap_content"
-                android:text="@string/hint_eli"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/etEli"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="@string/hint_eli"
-                android:inputType="number" />
+        <LinearLayout style="@style/PlayerInputRow"
+            android:layout_marginBottom="24dp">
+            <TextView style="@style/PlayerLabel" android:text="@string/hint_eli" />
+            <EditText style="@style/PlayerInput" android:id="@+id/etEli" android:hint="@string/hint_eli" />
         </LinearLayout>
 
         <LinearLayout
